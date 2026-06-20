@@ -1,0 +1,10 @@
+model:
+  name: "RT-DETR"
+  version: "1.0.0"
+  trained_on: "detect-people-ldtfi"
+  training_date: "2026-06-18"
+  classes:
+    - "person"
+  input_size: 640
+  architecture: "RT-DETR-ResNet50"
+  weights_file: "best_rtdetr.pt"

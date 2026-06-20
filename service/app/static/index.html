@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Person Detection — RT-DETR</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div>
+                <div class="eyebrow">⚡ RT-DETR</div>
+                <h1>Person Detection Service</h1>
+                <p class="subtitle">
+                    Детекция людей на изображениях с помощью RT-DETR.
+                    Загрузите фотографию и получите результат с рамками.
+                </p>
+            </div>
+            <div class="status-pill" id="healthStatus">Загрузка...</div>
+        </header>
+
+        <div class="grid">
+            <!-- Левая колонка: Результаты и статистика -->
+            <div class="left-column">
+                <!-- Результаты -->
+                <div class="card">
+                    <h2>📊 Результат</h2>
+                    <div id="emptyState">
+                        <div style="text-align:center;padding:40px 0;color:#999;">
+                            <div style="font-size:48px;margin-bottom:16px;">🔍</div>
+                            <p>Загрузите изображение,<br />чтобы увидеть результат</p>
+                        </div>
+                    </div>
+                    <div id="resultImageWrap" class="hidden">
+                        <div class="result-image-wrap">
+                            <img id="resultImage" alt="Результат детекции" />
+                        </div>
+                        <div class="metrics">
+                            <div>
+                                <span>Обнаружено</span>
+                                <strong id="detCount">0</strong>
+                            </div>
+                            <div>
+                                <span>Время</span>
+                                <strong id="latency">0 мс</strong>
+                            </div>
+                            <div>
+                                <span>Размер</span>
+                                <strong id="imageSize">0×0</strong>
+                            </div>
+                        </div>
+                        <h3>Детекции</h3>
+                        <ul class="detections-list" id="detectionsList">
+                            <li>Нет объектов</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Статистика -->
+                <div class="card">
+                    <div class="stats-header">
+                        <h2>📈 Статистика</h2>
+                        <button class="ghost-btn" id="refreshStatsBtn">Обновить</button>
+                    </div>
+                    <div class="stats">
+                        <div>
+                            <span>Всего запросов</span>
+                            <strong id="statTotal">0</strong>
+                        </div>
+                        <div>
+                            <span>Среднее время</span>
+                            <strong id="statLatency">0 мс</strong>
+                        </div>
+                        <div>
+                            <span>В среднем объектов</span>
+                            <strong id="statDetections">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- История -->
+                <div class="card history-card">
+                    <div class="history-header">
+                        <h2>📜 История запросов</h2>
+                        <button class="ghost-btn" id="refreshHistoryBtn">Обновить</button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state">История пуста</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Загрузка -->
+            <div class="right-column">
+                <div class="card">
+                    <h2>📤 Загрузить изображение</h2>
+                    <div class="dropzone" id="dropzone">
+                        <div class="drop-icon">🖼️</div>
+                        <p><strong>Перетащите изображение</strong> или нажмите для выбора</p>
+                        <p class="hint">Поддерживаются JPG, PNG, JPEG</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden />
+                    </div>
+
+                    <div class="preview hidden" id="previewBlock">
+                        <img id="previewImage" alt="Preview" />
+                        <p class="file-name" id="fileName"></p>
+                    </div>
+
+                    <label class="slider-label">
+                        Порог уверенности: <span id="confidenceValue">0.50</span>
+                    </label>
+                    <input type="range" id="confidenceRange" min="0.05" max="0.95" step="0.05" value="0.5" />
+
+                    <button class="primary-btn" id="detectBtn" disabled>🔍 Найти людей</button>
+                    <div class="error hidden" id="errorBox"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            RT-DETR Person Detection Service · v1.0.0
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
